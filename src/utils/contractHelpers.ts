@@ -57,7 +57,7 @@ export async function getContractBalance(): Promise<bigint> {
 
 export async function getProtocolTVL(): Promise<bigint> {
   const tvl = await publicClient.readContract({
-    address: CONTRACT_ADDRESS,
+    address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'getTotalProtocolHype'
   });
