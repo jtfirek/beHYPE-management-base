@@ -1,0 +1,45 @@
+name: beHYPE Liquidity Bot
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+          
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.0
+          
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        
+      - name: Security audit
+        run: pnpm audit --audit-level=moderate
+        
+      - name: Check for compromised packages
+        run: |
+          echo "Checking for known compromised packages..."
+          pnpm list --depth=0 | grep -E "(ansi-regex|ansi-styles|supports-color|debug)" || echo "No known compromised packages found"
+        
+      - name: Build project
+        run: pnpm run build
+        
+      - name: Run bot
+        env:
+          RPC_URL: ${{ secrets.RPC_URL }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+        run: pnpm start

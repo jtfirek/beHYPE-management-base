@@ -1,0 +1,23 @@
+{
+  "name": "behype-liquidity-bot",
+  "version": "1.0.0",
+  "description": "Automated staking and delegation bot for beHYPE",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "audit": "pnpm audit --audit-level=moderate",
+    "audit-fix": "pnpm audit --fix"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "dependencies": {
+    "viem": "2.21.0",
+    "dotenv": "16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.0",
+    "typescript": "5.9.2",
+    "ts-node": "10.9.0"
+  }
+}
