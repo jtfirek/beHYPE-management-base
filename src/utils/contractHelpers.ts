@@ -18,13 +18,16 @@ const hyperEVM = defineChain({
   },
   rpcUrls: {
     default: {
-      http: [process.env.RPC_URL || ''],
+      http: [
+        process.env.RPC_URL || '',
+        'https://rpc.hyperliquid.xyz/evm'
+      ],
     },
   },
   blockExplorers: {
     default: {
       name: 'hyperEVM Explorer',
-      url: 'https://explorer.hyperevm.com',
+      url: 'https://hyperevmscan.io/',
     },
   },
 });
@@ -49,7 +52,7 @@ const walletClient = createWalletClient({
 // Contract balance and TVL functions
 export async function getContractBalance(): Promise<bigint> {
   const balance = await publicClient.getBalance({
-    address: CONTRACT_ADDRESS
+    address: STAKING_CORE_CONTRACT_ADDRESS
   });
 
   return balance;
@@ -81,7 +84,7 @@ export async function getUndelegatedAmount(): Promise<bigint> {
     address: L1_READ_ADDRESS,
     abi: L1_READ_ABI,
     functionName: 'delegatorSummary',
-    args: [CONTRACT_ADDRESS]
+    args: [STAKING_CORE_CONTRACT_ADDRESS]
   });
 
   return convertFrom8To18Decimals(delegatorSummary.undelegated as bigint);
@@ -123,7 +126,7 @@ export async function finalizeWithdrawals(index: bigint): Promise<void> {
 // Staking operations
 export async function updateExchangeRatio(): Promise<void> {
   const hash = await walletClient.writeContract({
-    address: CONTRACT_ADDRESS,
+    address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'updateExchangeRatio'
   });
@@ -170,7 +173,7 @@ export async function delegateToValidator(validator: string, amount: bigint): Pr
 
 export async function withdrawFromStaking(amount: bigint): Promise<void> {
   const hash = await walletClient.writeContract({
-    address: CONTRACT_ADDRESS,
+    address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'withdrawFromStaking',
     args: [amount]
@@ -398,7 +401,7 @@ export async function getLastFinalizedWithdrawalTimestamp(): Promise<{ timestamp
 
 // Export constants for use in other files
 export {
-  CONTRACT_ADDRESS,
+  STAKING_CORE_CONTRACT_ADDRESS,
   L1_READ_ADDRESS,
   WITHDRAW_MANAGER_ADDRESS,
   HYPE_TOKEN_ID,
