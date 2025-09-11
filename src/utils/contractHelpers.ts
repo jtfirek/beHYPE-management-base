@@ -146,7 +146,7 @@ export async function depositToHyperCore(amount: bigint): Promise<void> {
 
 export async function depositToStaking(amount: bigint): Promise<void> {
   const hash = await walletClient.writeContract({
-    address: CONTRACT_ADDRESS,
+    address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'depositToStaking',
     args: [amount]
