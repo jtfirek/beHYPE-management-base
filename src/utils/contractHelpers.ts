@@ -70,7 +70,7 @@ export async function getSpotBalance(): Promise<bigint> {
     address: L1_READ_ADDRESS,
     abi: L1_READ_ABI,
     functionName: 'spotBalance',
-    args: [CONTRACT_ADDRESS, HYPE_TOKEN_ID]
+    args: [STAKING_CORE_CONTRACT_ADDRESS, HYPE_TOKEN_ID]
   });
 
   return convertFrom8To18Decimals(spotBalance.total as bigint);
