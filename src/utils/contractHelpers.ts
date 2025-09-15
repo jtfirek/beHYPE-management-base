@@ -164,7 +164,7 @@ export async function delegateToValidator(validator: string, amount: bigint): Pr
     address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'delegateTokens',
-    args: [validator as `0x${string}`, amount, true]
+    args: [validator as `0x${string}`, amount, false]
   });
   
   await waitForConfirmation(hash);
