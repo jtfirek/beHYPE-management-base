@@ -40,6 +40,7 @@ const VALIDATORS = [
   '0xe45c96a6a32318e5df7347477963bf0de38ff7ff',
   '0xeeee86f718f9da3e7250624a460f6ea710e9c006',
   '0xf8efb4cb844a8458114994203d7b0bfe2422a288',
+  '0x30c66ebc7f5ef4f340b424a26e4d944f60129815',
   '0x30c66ebc7f5ef4f340b424a26e4d944f60129815'
 ];
 
@@ -56,11 +57,10 @@ async function runBot(): Promise<void> {
     // console.log(`Contract balance: ${formatEther(contractBalance)}`);
     // console.log(`Protocol TVL: ${formatEther(protocolTVL)}`);
     
-    // const reserveAmount = (protocolTVL * 25n) / 100n; // currently 25% liquidity reserve
+    // const reserveAmount = (protocolTVL * 25n) / 100n;
     // const amountToStake = truncateToPrecision(contractBalance - reserveAmount);
 
     // if (amountToStake > 0n) {
-    //   console.log('Staking funds in liquidity pool');
     //   await depositToHyperCore(amountToStake);
     //   await depositToStaking(amountToStake);
     //   if (amountToStake > 0n) {
