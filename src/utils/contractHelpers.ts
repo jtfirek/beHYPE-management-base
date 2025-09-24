@@ -164,7 +164,7 @@ export async function delegateToValidator(validator: string, amount: bigint): Pr
     address: STAKING_CORE_CONTRACT_ADDRESS,
     abi: STAKING_CORE_ABI,
     functionName: 'delegateTokens',
-    args: [validator as `0x${string}`, amount, false]
+    args: [validator as `0x${string}`, amount, false as boolean]
   });
   
   await waitForConfirmation(hash);
@@ -181,6 +181,18 @@ export async function withdrawFromStaking(amount: bigint): Promise<void> {
   
   await waitForConfirmation(hash);
   console.log(`Withdrew ${formatEther(amount)} from staking`);
+}
+
+export async function withdrawFromHyperCore(amount: bigint): Promise<void> {
+  const hash = await walletClient.writeContract({
+    address: STAKING_CORE_CONTRACT_ADDRESS,
+    abi: STAKING_CORE_ABI,
+    functionName: 'withdrawFromHyperCore',
+    args: [amount]
+  });
+  
+  await waitForConfirmation(hash);
+  console.log(`Withdrew ${formatEther(amount)} from HyperCore`);
 }
 
 // Utility functions

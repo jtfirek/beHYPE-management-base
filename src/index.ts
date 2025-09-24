@@ -14,6 +14,7 @@ import {
   depositToStaking,
   delegateToValidator,
   withdrawFromStaking,
+  withdrawFromHyperCore,
   findPendingWithdrawalsAfterTimestamp,
   getLastFinalizedWithdrawalTimestamp,
   WITHDRAW_MANAGER_EVENTS
@@ -48,33 +49,8 @@ const VALIDATORS = [
 async function runBot(): Promise<void> {
   try {
     console.log('Starting beHYPE liquidity bot...');
-        
-    await updateExchangeRatio();
-    
-    // const contractBalance = await getContractBalance();
-    // const protocolTVL = await getProtocolTVL();
-    
-    // console.log(`Contract balance: ${formatEther(contractBalance)}`);
-    // console.log(`Protocol TVL: ${formatEther(protocolTVL)}`);
-    
-    // const reserveAmount = (protocolTVL * 25n) / 100n;
-    // const amountToStake = truncateToPrecision(contractBalance - reserveAmount);
 
-    // if (amountToStake > 0n) {
-    //   await depositToHyperCore(amountToStake);
-    //   await depositToStaking(amountToStake);
-    //   if (amountToStake > 0n) {
-    //       const delegationAmount = amountToStake / BigInt(VALIDATORS.length);
-    //       const remainder = amountToStake % BigInt(VALIDATORS.length);
-          
-    //       for (let i = 0; i < VALIDATORS.length; i++) {
-    //         const amount = i === VALIDATORS.length - 1 ? delegationAmount + remainder : delegationAmount;
-    //         if (amount > 0n) {
-    //           await delegateToValidator(VALIDATORS[i], amount);
-    //         }
-    //       }
-    //   }
-    // }
+    await updateExchangeRatio();
     
   } catch (error) {
     console.error('Bot execution failed:', error);
